@@ -1,0 +1,8 @@
+{
+  "name": "warlike-heart",
+  "version": "2.0.0-rc.18",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

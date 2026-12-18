@@ -1,3 +1,20 @@
+# Politique de sécurité des pages : seul le code de ce dépôt s'exécute (three.js est dans vendor/three) et le
+# navigateur ne parle qu'à ce site (/api/*). Chaque empreinte sha256 autorise un script écrit dans une page ;
+# tests/policy.test.mjs les recalcule et donne la valeur à reporter ici quand un de ces scripts change.
+# 'unsafe-inline' ne concerne que les styles.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-UIiVg22PC4ABTdJ22WSTrliOLGvfsog+qnGKL+MGxbk=' 'sha256-ZyRsK0FnzRhyduC89plApYKTQOefcO5c/U5FPB9df44=' 'sha256-bIR/1x37npLv0X0TT5E4188YrocvI2MwEP8elMPb9QY=' 'sha256-foNE44d1LI5pWnJXb2Wgx9pwuwKhYUDajflPP9tOrrk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+
+# Les deux workers d'IA locale sont optionnels : ils ne démarrent que si l'utilisateur les charge, puis téléchargent
+# leur moteur (jsDelivr) et leur modèle (Hugging Face). Un worker suit la politique de sa propre réponse : on
+# retire donc ici celle des pages, pour ne pas casser ces téléchargements. Les pages, elles, restent strictes.
+/lib/local-model-worker.mjs
+  ! Content-Security-Policy
+
+/lib/semantic-worker.mjs
+  ! Content-Security-Policy
+
 /index.html
   Cache-Control: no-cache, max-age=0, must-revalidate
 /

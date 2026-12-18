@@ -12,13 +12,13 @@
 #fallback{position:fixed;inset:0;display:none;place-items:center;background:#100d22;text-align:center;padding:24px}#fallback p{max-width:580px}
 @media(max-width:850px){#touch{display:flex}#help{display:none}header{top:8px;left:8px;padding:10px}h1{font-size:15px}#dialog{bottom:126px}}
  #loveland-tools{position:fixed;right:12px;top:12px;z-index:8;background:#21182eea;padding:10px;border-radius:12px;display:flex;gap:7px;flex-wrap:wrap;max-width:350px}#loveland-tools button{font-size:12px} </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script></head><body>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js"}}</script></head><body>
 <div id="hud"><header><h1>♥ WARLIKE LOVELAND</h1><small>Prototype 3D · Parc romantique interactif · 18+</small><div class="meta" id="score">Cœurs trouvés : 0 / 8</div><div class="meta" id="place">Place des Lumières</div></header>
 <div id="help">ZQSD / WASD : marcher · Souris : orienter la caméra<br>Maj : courir · E : interagir · Échap : fermer<br>Approche-toi des attractions et de l'avatar ♥</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="dialog" role="dialog" aria-modal="false" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="buttons" id="dialogButtons"></div></div>
 <div id="touch"><div class="pad"><button data-key="w" aria-label="Avancer">▲</button><button data-key="a" aria-label="Gauche">◀</button><button data-key="s" aria-label="Reculer">▼</button><button data-key="d" aria-label="Droite">▶</button></div><button id="touchInteract">Parler / Jouer</button></div></div>
-<div id="loveland-tools"><button id="modelButton">Charger avatar GLB</button><input id="modelFile" type="file" accept=".glb" hidden><button id="aiButton">Parler avec Heart (IA)</button></div><div id="fallback"><div><h1>WebGL indisponible</h1><p>LoveLand nécessite un navigateur compatible WebGL et le chargement du module Three.js. Vérifie la connexion Internet et l'accélération graphique.</p></div></div>
+<div id="loveland-tools"><button id="modelButton">Charger avatar GLB</button><input id="modelFile" type="file" accept=".glb" hidden><button id="aiButton">Parler avec Heart (IA)</button></div><div id="fallback"><div><h1>WebGL indisponible</h1><p>LoveLand nécessite un navigateur compatible WebGL et le chargement du module Three.js. Vérifie l'accélération graphique.</p></div></div>
 <script type="module">
 import * as THREE from 'three';
 const $=id=>document.getElementById(id);

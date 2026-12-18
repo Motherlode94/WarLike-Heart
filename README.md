@@ -366,3 +366,14 @@ La fenêtre visible conserve 100 messages ; les messages retirés alimentent une
 La recherche par mots reste disponible. Le chargement explicite du modèle sémantique MiniLM multilingue utilise Transformers.js 2.17.2, ONNX/WASM sur CPU, modèle à révision fixe. Téléchargements publics depuis Hugging Face et jsDelivr ; aucun texte n’est envoyé à un service d’inférence. Jusqu’à 1 200 extraits approuvés ou conversationnels sont indexés, vecteurs en mémoire vive seulement ; arrêter vide l’index, les poids publics peuvent rester en cache. Le chargement et la première indexation peuvent être longs. La similarité est un critère de récupération, jamais une preuve de vérité.
 
 Les réponses locales et distantes passent des contrôles partiels observables, avec au plus une tentative de réparation. Le rapport sous la réponse précise le périmètre ; les faits généraux, le raisonnement libre et la qualité linguistique ne sont pas certifiés. La certification exportable teste des cas fixes natifs, la récupération et le câblage de réparation. Le cas de paraphrase sémantique exige le modèle sémantique chargé ; sinon il est marqué non exécuté. Voir `docs/R25_VALIDATION.md`.
+
+## Sécurité et dépendances — 2.0.0-rc.18
+
+Les versions historiques ci-dessus parlent de Three.js « via CDN » : ce n'est plus le cas.
+
+- **Politique de sécurité** (`_headers`) : sur les pages, seul le code de ce dépôt s'exécute et le navigateur ne parle qu'à ce site (`/api/*`). Les scripts écrits dans `index.html`, `novelas.html` et `loveland/index.html` sont autorisés par leur empreinte ; `tests/policy.test.mjs` la recalcule et donne la valeur à reporter quand l'un d'eux change.
+- **Three.js 0.160.1** est rangé dans `vendor/three` (licence MIT, `THIRD_PARTY_NOTICES.md`) : l'avatar 3D et LoveLand s'ouvrent sans appel à jsDelivr.
+- **Exception voulue** : les deux workers d'IA locale (`lib/semantic-worker.mjs`, `lib/local-model-worker.mjs`) ne démarrent que si tu les charges ; ils téléchargent alors leur moteur depuis jsDelivr et leur modèle depuis Hugging Face. Ils sont servis sans la politique des pages, sinon ces téléchargements seraient refusés.
+- La version est déclarée dans `version.json` et `package.json` ; un test vérifie qu'elles sont identiques.
+- Le test navigateur (`tests/local-chat.browser.cjs`) sert désormais le site avec cette politique.
+- Les règles du dépôt sont dans `AGENTS.md`.
