@@ -3,10 +3,13 @@ const assert=require('node:assert/strict');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 (async()=>{
  const root=path.resolve(__dirname,'..');
+ // Serve the site with the security policy of _headers, as in production; the paths that detach it are served without.
+ const headers=fs.readFileSync(path.join(root,'_headers'),'utf8'),policy=headers.match(/Content-Security-Policy: (.+)/)[1];
+ const detached=new Set([...headers.matchAll(/^(\/\S+)\n  ! Content-Security-Policy/gm)].map(match=>match[1]));
  const server=http.createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname,file=path.resolve(root,'.'+decodeURIComponent(pathname==='/'?'/index.html':pathname));
   if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
-  fs.readFile(file,(error,body)=>{if(error){res.writeHead(404).end();return;}res.setHeader('Content-Type',/\.m?js$/.test(file)?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':'text/plain');res.end(body);});
+  fs.readFile(file,(error,body)=>{if(error){res.writeHead(404).end();return;}if(!detached.has(pathname))res.setHeader('Content-Security-Policy',policy);res.setHeader('Content-Type',/\.m?js$/.test(file)?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':'text/plain');res.end(body);});
  });await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({...(process.env.HEART_TEST_CHROMIUM_PATH?{executablePath:process.env.HEART_TEST_CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});

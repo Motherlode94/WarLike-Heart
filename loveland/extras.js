@@ -1,5 +1,5 @@
 // LoveLand extensions: import rigged GLB and optional authenticated AI chat.
-import {GLTFLoader} from "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/loaders/GLTFLoader.js";
+import {GLTFLoader} from "../vendor/three/examples/jsm/loaders/GLTFLoader.js";
 const {THREE,companion,openDialog,closeDialog,toast}=window.LoveLandBridge;
 const fileInput=document.getElementById('modelFile');
 let activeModel=null,mixer=null;
